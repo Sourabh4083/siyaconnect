@@ -6,7 +6,8 @@ import "./globals.css";
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-const domainVerification = process.env.META_DOMAIN_VERIFICATION;
+// Public value from Meta Brand safety > Domains; the env var can override it.
+const domainVerification = process.env.META_DOMAIN_VERIFICATION || "pdtjcyrn1q8ya8mi8kpkkdat6h4c6e";
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
