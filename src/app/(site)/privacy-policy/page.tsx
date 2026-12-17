@@ -50,7 +50,20 @@ export default function PrivacyPolicyPage() {
         <li>Call results, follow-up dates and servicing or replacement reminders.</li>
       </ul>
       <h3>2.3 Data we receive from Meta (WhatsApp, Facebook and Instagram)</h3>
-      <p>When a shop connects its WhatsApp Business number through Meta&apos;s WhatsApp Business Platform, we receive:</p>
+      <p>
+        A shop connects its WhatsApp Business number to {b.brandName} by logging in with Facebook and approving access in
+        Meta&apos;s own signup window (Meta &quot;Embedded Signup&quot;). We never see the shop&apos;s Facebook password. From this
+        step we receive:
+      </p>
+      <ul>
+        <li>The IDs of the shop&apos;s Meta business portfolio, WhatsApp Business Account and phone number, and the phone number&apos;s display name.</li>
+        <li>
+          An access token that lets {b.brandName} send and receive WhatsApp messages and manage message templates for that shop
+          only. Tokens are stored encrypted on our servers, are never shown in the app, and are deleted when the shop disconnects.
+        </li>
+        <li>Message templates the shop creates, and delivery and read statuses for messages it sends.</li>
+      </ul>
+      <p>After a shop is connected, we receive the following about people who message it:</p>
       <ul>
         <li>The WhatsApp phone number and profile name of people who message the shop.</li>
         <li>The messages they send, message IDs and timestamps.</li>
@@ -109,6 +122,7 @@ export default function PrivacyPolicyPage() {
         <thead><tr><th>Data</th><th>How long we keep it</th></tr></thead>
         <tbody>
           <tr><td>WhatsApp message text</td><td>90 days, then deleted automatically</td></tr>
+          <tr><td>Meta access tokens and WhatsApp account IDs</td><td>Until the shop disconnects {b.brandName} or closes its account, then deleted within 7 days</td></tr>
           <tr><td>Customer, lead and reminder records</td><td>While the shop&apos;s account is active, then deleted within 90 days of account closure, or sooner on request</td></tr>
           <tr><td>Staff records and documents</td><td>While the shop&apos;s account is active, or until the shop deletes them</td></tr>
           <tr><td>Emails and messages to us</td><td>Up to 2 years</td></tr>

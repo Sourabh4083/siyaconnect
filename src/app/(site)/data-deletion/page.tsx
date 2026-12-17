@@ -36,10 +36,25 @@ export default function DataDeletionPage() {
       <h2>Option 3: Remove our app from Facebook</h2>
       <ol>
         <li>Open Facebook and go to <strong>Settings &amp; privacy → Settings</strong>.</li>
-        <li>Open <strong>Apps and websites</strong>.</li>
+        <li>Open <strong>Business integrations</strong> (or <strong>Apps and websites</strong>).</li>
         <li>Find <strong>{b.brandName}</strong>, click <strong>Remove</strong>, and confirm.</li>
         <li>Then email <a href={`mailto:${b.privacyEmail}?subject=${subject}`}>{b.privacyEmail}</a> so we also delete what we have stored.</li>
       </ol>
+
+      <h2>For businesses: disconnect your WhatsApp Business Account</h2>
+      <p>If your shop connected its WhatsApp number to {b.brandName}, you can cut our access at any time:</p>
+      <ol>
+        <li>Open <strong>Meta Business Suite → Settings</strong> (business.facebook.com/settings).</li>
+        <li>Go to <strong>Integrations → Connected apps</strong>, select <strong>{b.brandName}</strong>, and click <strong>Remove</strong>.</li>
+        <li>
+          Email <a href={`mailto:${b.privacyEmail}?subject=${subject}`}>{b.privacyEmail}</a> if you also want your shop&apos;s records
+          deleted. You can ask for an export first.
+        </li>
+      </ol>
+      <p>
+        When access is removed, we delete your Meta access token and WhatsApp account IDs within 7 days, and your other shop data
+        as described in our Privacy Policy. Your WhatsApp number, WhatsApp Business Account and chats stay yours in Meta&apos;s tools.
+      </p>
 
       <h2>Stopping messages only</h2>
       <p>To stop receiving WhatsApp messages without deleting your data, reply <strong>STOP</strong> to any of our messages.</p>
@@ -47,6 +62,7 @@ export default function DataDeletionPage() {
       <h2>What we delete</h2>
       <ul>
         <li>Your name, phone number and lead details</li>
+        <li>For businesses: Meta access tokens, WhatsApp account IDs and message templates stored by us</li>
         <li>WhatsApp messages and the ad information linked to them</li>
         <li>Call notes and reminders about you</li>
       </ul>

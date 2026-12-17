@@ -38,6 +38,11 @@ export default function TermsPage() {
           owner of that number, your WhatsApp Business Account and your data, and you can disconnect {b.brandName} at any time.
         </li>
         <li>
+          When you connect through Meta&apos;s signup window, you authorise {b.brandName} to access your WhatsApp Business Account
+          on your behalf to send and receive messages, manage message templates and read delivery statuses. We use this access
+          only to provide the Service to you.
+        </li>
+        <li>
           You must follow the{" "}
           <a href="https://business.whatsapp.com/policy" target="_blank" rel="noreferrer">WhatsApp Business Messaging Policy</a>,{" "}
           <a href="https://www.whatsapp.com/legal/commerce-policy" target="_blank" rel="noreferrer">WhatsApp Commerce Policy</a>,{" "}
