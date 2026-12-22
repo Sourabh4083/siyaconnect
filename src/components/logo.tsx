@@ -1,12 +1,15 @@
+import Image from "next/image";
 import Link from "next/link";
 import { business } from "@/config/business";
+import logoMark from "../../public/logo-mark.png";
 
+/** logo-mark.png is the symbol cropped from public/logo.png; the name stays as text so it is sharp at small sizes. */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2" aria-label={`${business.brandName} home`}>
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 text-sm font-bold text-white">S</span>
-      <span className={`text-lg font-semibold tracking-tight ${light ? "text-white" : "text-slate-900"}`}>
-        Siya<span className="text-brand-600">Connect</span>
+      <Image src={logoMark} alt="" loading="eager" className="h-9 w-auto" />
+      <span className={`text-lg font-semibold tracking-tight ${light ? "text-white" : "text-[#2060ec]"}`}>
+        Siya<span className="text-[#0ea2e9]">Connect</span>
       </span>
     </Link>
   );
