@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anek_Latin } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { business } from "@/config/business";
 import "./globals.css";
 
@@ -25,7 +26,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${anek.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
