@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anek_Latin } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { business } from "@/config/business";
 import "./globals.css";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
