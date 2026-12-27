@@ -43,7 +43,7 @@ export const business = {
   domain: "siyaconnect.in",
   siteUrl: "https://siyaconnect.in",
   /** Date shown as "Last updated" on the legal pages. Change it when you change a policy. */
-  policiesUpdated: "17 December 2026",
+  policiesUpdated: "23 December 2026",
 } as const;
 
 export function formatAddress(sep = ", ") {
