@@ -51,15 +51,17 @@ export default function PrivacyPolicyPage() {
       </ul>
       <h3>2.3 Data we receive from Meta (WhatsApp, Facebook and Instagram)</h3>
       <p>
-        A shop connects its WhatsApp Business number to {b.brandName} by logging in with Facebook and approving access in
-        Meta&apos;s own signup window (Meta &quot;Embedded Signup&quot;). We never see the shop&apos;s Facebook password. From this
-        step we receive:
+        At present, we connect a shop&apos;s WhatsApp Business number to {b.brandName} ourselves during setup, with the
+        shop&apos;s permission. We do not ask for the shop&apos;s Facebook password. We plan to let shops connect their own number
+        through Meta&apos;s signup window (&quot;Embedded Signup&quot;), and we will update this policy when that is available. To
+        run the connection we hold:
       </p>
       <ul>
         <li>The IDs of the shop&apos;s Meta business portfolio, WhatsApp Business Account and phone number, and the phone number&apos;s display name.</li>
         <li>
-          An access token that lets {b.brandName} send and receive WhatsApp messages and manage message templates for that shop
-          only. Tokens are stored encrypted on our servers, are never shown in the app, and are deleted when the shop disconnects.
+          An access token that lets {b.brandName} send and receive WhatsApp messages and manage message templates for the shop.
+          Tokens are kept in our hosting provider&apos;s private server settings, are never shown in the app, and are deleted when
+          the shop disconnects.
         </li>
         <li>Message templates the shop creates, and delivery and read statuses for messages it sends.</li>
       </ul>
@@ -71,7 +73,6 @@ export default function PrivacyPolicyPage() {
           For people who message from a Click-to-WhatsApp ad on Facebook or Instagram, the ad information Meta includes (ad ID,
           headline, link and click ID), so the shop knows which ad the customer came from.
         </li>
-        <li>If the shop uses Meta lead-form ads, the answers the person submits (usually name, phone number and city).</li>
       </ul>
       <p>
         <strong>WhatsApp message text is deleted automatically after 90 days.</strong> We keep only the fact that a message
@@ -101,8 +102,8 @@ export default function PrivacyPolicyPage() {
 
       <h2>4. Legal basis and consent</h2>
       <p>
-        We process data on the basis of consent (for example, when a person submits a lead form that says they will be contacted
-        on WhatsApp, or messages a business first), to perform our contract with clients, and for legal obligations. Clients are
+        We process data on the basis of consent (for example, when a person messages a business first), to perform our contract
+        with clients, and for legal obligations. Clients are
         responsible for obtaining valid opt-in before sending WhatsApp messages; see our{" "}
         <Link href="/acceptable-use">Acceptable Use &amp; Opt-in Policy</Link>. Anyone can withdraw consent at any time by replying
         &quot;STOP&quot; on WhatsApp or by contacting us.
@@ -110,7 +111,7 @@ export default function PrivacyPolicyPage() {
 
       <h2>5. How we share data</h2>
       <ul>
-        <li><strong>The client</strong> whose ad, form or WhatsApp number you interacted with.</li>
+        <li><strong>The client</strong> whose ad or WhatsApp number you interacted with.</li>
         <li><strong>Meta</strong>: messages are sent through Meta&apos;s WhatsApp Cloud API and handled under Meta&apos;s own terms and privacy policy.</li>
         <li><strong>Service providers</strong> that host or run our platform under contract, for example cloud hosting (Vercel) and managed database providers. They may process data only on our instructions.</li>
         <li><strong>Authorities</strong>, when required by law or to protect rights, safety and security.</li>
