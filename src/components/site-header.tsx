@@ -41,10 +41,10 @@ export function SiteHeader({ lang, labels }: { lang: Lang; labels: HeaderLabels 
     { href: "/features", label: labels.features },
     { href: "/how-it-works", label: labels.howItWorks },
     { href: "/pricing", label: labels.pricing },
+    { href: "/compare", label: labels.compare },
   ].map((n) => ({ ...n, href: localePath(lang, n.href) }));
   // Only in the phone menu; on wide screens these are in the footer.
   const more = [
-    { href: localePath(lang, "/compare"), label: labels.compare },
     { href: localePath(lang, "/about"), label: labels.about },
     { href: localePath(lang, "/contact"), label: labels.contact },
   ];
@@ -55,7 +55,7 @@ export function SiteHeader({ lang, labels }: { lang: Lang; labels: HeaderLabels 
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
       <div className="shell flex items-center justify-between gap-6 py-2.5">
         <Logo href={localePath(lang, "/")} />
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
           {nav.map((n) => (
             <Link
               key={n.href}

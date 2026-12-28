@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s | ${business.brandName}`,
   },
   description:
-    "SiyaConnect captures leads from Meta (Facebook & Instagram) ads, manages every conversation on the official WhatsApp Business Platform, and verifies each conversion at billing in the shop's ERP, so you know the exact profit of every campaign.",
+    "SiyaConnect captures leads from Meta (Facebook & Instagram) ads, manages every conversation on the official WhatsApp Business Platform, and verifies each conversion at billing in the shop's ERP, so you see the billed amount against the ad spend of every campaign.",
   openGraph: { siteName: business.brandName, type: "website", locale: "en_IN" },
   // Meta Business Manager > Brand safety > Domains > "Meta-tag verification"
   ...(domainVerification ? { other: { "facebook-domain-verification": domainVerification } } : {}),

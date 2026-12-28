@@ -76,7 +76,7 @@ export function SolutionView({ lang, solution }: { lang: Lang; solution: Solutio
             ))}
           </ul>
         </div>
-        <div>
+        <div className="min-w-0">
           <ProductScreen name={solution.screen as keyof typeof t.showcase} sampleLabel={t.common.sampleData} />
           <p className="mt-3 text-slate-500">{t.showcase[solution.screen as keyof typeof t.showcase].caption}</p>
         </div>

@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Check, MessageCircle, Megaphone, PhoneCall, Search } from "lucide-react";
+import { screenshots } from "@/config/proof";
 import type { ScreenKey } from "@/content/en";
 
 /**
  * Product screens drawn in code with sample data, until real screenshots exist.
- * To use a real screenshot instead, replace the body of a screen with an <Image>.
+ * To use a real screenshot instead, add it in src/config/proof.ts.
  * The screens show the app as it is (in English) in both site languages.
  */
 
@@ -46,21 +48,22 @@ function CampaignsScreen() {
     ["Hair patch offer", "96", "31", "₹1,84,500", "₹22,000"],
     ["Wig servicing", "42", "19", "₹38,000", "₹6,500"],
     ["Bridal makeup", "35", "9", "₹54,000", "₹9,000"],
-    ["WhatsApp (no ad)", "27", "11", "₹21,400", "–"],
-    ["Walk-in", "–", "23", "₹46,200", "–"],
   ];
   return (
     <>
       <div className="grid grid-cols-3 gap-2">
-        <Stat label="Leads this month" value="200" />
-        <Stat label="Visited and billed" value="93" tone="blue" />
-        <Stat label="Billed amount" value="₹3,44,100" tone="green" />
+        <Stat label="Leads this month" value="173" />
+        <Stat label="Visited and billed" value="59" tone="blue" />
+        <Stat label="Billed amount" value="₹2,76,500" tone="green" />
+        <Stat label="Cost per lead" value="₹217" />
+        <Stat label="Cost per customer" value="₹636" />
+        <Stat label="Sales per ₹1 of ads" value="₹7.4" />
       </div>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[26rem] text-left">
           <thead className="text-[13px] text-slate-500">
             <tr>
-              <th className="pb-2 font-medium">Campaign / source</th>
+              <th className="pb-2 font-medium">Campaign</th>
               <th className="pb-2 text-right font-medium">Leads</th>
               <th className="pb-2 text-right font-medium">Visited</th>
               <th className="pb-2 text-right font-medium">Billed</th>
@@ -68,11 +71,11 @@ function CampaignsScreen() {
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 tabular-nums">
-            {rows.map((r, i) => (
+            {rows.map((r) => (
               <tr key={r[0]}>
                 <td className="py-2 font-medium text-slate-900">
                   <span className="inline-flex items-center gap-1.5">
-                    {i < 3 ? <Megaphone className="h-3.5 w-3.5 text-brand-600" aria-hidden /> : null}
+                    <Megaphone className="h-3.5 w-3.5 text-brand-600" aria-hidden />
                     {r[0]}
                   </span>
                 </td>
@@ -89,74 +92,79 @@ function CampaignsScreen() {
   );
 }
 
-function InboxScreen() {
-  const chats = [
-    ["Rahul S.", "What is the price?", "2m", true],
-    ["Priya M.", "Can I come at 5?", "18m", false],
-    ["Amit K.", "Thank you", "1h", false],
-    ["Neha V.", "Is servicing included?", "3h", false],
-  ] as const;
+function Tabs({ items }: { items: readonly (readonly [string, string, boolean])[] }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-[11rem_1fr]">
-      <ul className="hidden space-y-1 sm:block">
-        {chats.map(([name, last, time, active]) => (
-          <li key={name} className={`rounded-lg px-2.5 py-2 ${active ? "bg-brand-50" : ""}`}>
-            <p className="flex justify-between gap-2">
-              <span className="font-medium text-slate-900">{name}</span>
-              <span className="text-[13px] text-slate-400">{time}</span>
-            </p>
-            <p className="truncate text-[14px] text-slate-500">{last}</p>
-          </li>
-        ))}
-      </ul>
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-          <p className="font-semibold text-slate-900">Rahul S. · 98••• ••210</p>
-          <Pill tone="blue">
-            <Megaphone className="h-3 w-3" aria-hidden /> From ad: Hair patch offer
-          </Pill>
-        </div>
-        <div className="mt-3 space-y-2">
-          <p className="max-w-[85%] rounded-xl rounded-tl-sm bg-slate-100 px-3 py-2">Hi, I saw your hair patch ad. What is the price?</p>
-          <p className="ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-wa-100 px-3 py-2 text-slate-800">
-            Hello Rahul. It starts at ₹6,500 with fitting. Would you like to visit for a free trial?
-          </p>
-          <p className="max-w-[85%] rounded-xl rounded-tl-sm bg-slate-100 px-3 py-2">Yes, Saturday evening.</p>
-        </div>
-        <div className="mt-3 flex items-center gap-2">
-          <span className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-slate-400">Type a message</span>
-          <span className="rounded-lg bg-wa-600 px-3 py-2 font-medium text-white">Send</span>
-        </div>
-      </div>
+    <div className="flex gap-1.5 overflow-x-auto pb-1">
+      {items.map(([label, n, active]) => (
+        <span key={label} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-medium ${active ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600"}`}>
+          {label} · {n}
+        </span>
+      ))}
     </div>
   );
 }
 
-function CallsScreen() {
-  const tabs = [
-    ["To call today", "8", true],
-    ["Coming", "5", false],
-    ["Call later", "12", false],
-    ["Servicing due", "6", false],
-  ] as const;
-  const rows = [
-    ["Rahul S.", "Ad: Hair patch offer", "Coming Sat 6 PM", "green"],
-    ["Sunita D.", "JustDial", "Call back today", "amber"],
-    ["Vikram P.", "Ad: Wig servicing", "No answer · 2nd try", "slate"],
-    ["Anjali R.", "Servicing due · bought 26 days ago", "Send reminder", "blue"],
+function InboxScreen() {
+  const chats = [
+    ["Neha V.", "Is servicing included?", "42m", true, false],
+    ["Amit K.", "Where is your shop?", "9m", false, false],
+    ["Priya M.", "Can I come at 5?", "6m", false, false],
+    ["Rahul S.", "Yes, Saturday evening.", "2m", false, true],
   ] as const;
   return (
     <>
-      <div className="flex gap-1.5 overflow-x-auto pb-1">
-        {tabs.map(([label, n, active]) => (
-          <span
-            key={label}
-            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-[14px] font-medium ${active ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-600"}`}
-          >
-            {label} · {n}
-          </span>
-        ))}
+      <Tabs items={[["Waiting", "4", true], ["Open", "18", false], ["Done", "63", false]]} />
+      <div className="mt-3 grid gap-4 sm:grid-cols-[11rem_1fr]">
+        <ul className="hidden space-y-1 sm:block">
+          {chats.map(([name, last, time, late, active]) => (
+            <li key={name} className={`rounded-lg px-2.5 py-2 ${active ? "bg-brand-50" : ""}`}>
+              <p className="flex items-center justify-between gap-2">
+                <span className="font-medium text-slate-900">{name}</span>
+                {late ? <Pill tone="red">Late · {time}</Pill> : <span className="text-[13px] text-slate-400">{time}</span>}
+              </p>
+              <p className="truncate text-[14px] text-slate-500">{last}</p>
+            </li>
+          ))}
+        </ul>
+        <div>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <p className="font-semibold text-slate-900">Rahul S. · 98••• ••210</p>
+            <Pill tone="blue">
+              <Megaphone className="h-3 w-3" aria-hidden /> From ad: Hair patch offer
+            </Pill>
+          </div>
+          <div className="mt-3 space-y-2">
+            <p className="max-w-[85%] rounded-xl rounded-tl-sm bg-slate-100 px-3 py-2">Hi, I saw your hair patch ad. What is the price?</p>
+            <p className="ml-auto max-w-[85%] rounded-xl rounded-tr-sm bg-wa-100 px-3 py-2 text-slate-800">
+              Hello Rahul. It starts at ₹6,500 with fitting. Would you like to visit for a free trial?
+            </p>
+            <p className="max-w-[85%] rounded-xl rounded-tl-sm bg-slate-100 px-3 py-2">Yes, Saturday evening.</p>
+          </div>
+          <div className="mt-3 flex items-center gap-2">
+            <span className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-slate-400">Type a message</span>
+            <span className="rounded-lg bg-wa-600 px-3 py-2 font-medium text-white">Send</span>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {["No answer", "Follow up", "Coming", "Will call us", "Not interested"].map((r) => (
+              <Pill key={r} tone={r === "Coming" ? "blue" : "slate"}>{r}</Pill>
+            ))}
+          </div>
+        </div>
       </div>
+    </>
+  );
+}
+
+function CallsScreen() {
+  const rows = [
+    ["Rahul S.", "Ad: Hair patch offer", "Coming today", "green"],
+    ["Sunita D.", "JustDial", "Call back today", "amber"],
+    ["Vikram P.", "Ad: Wig servicing", "No answer · 2nd try", "slate"],
+    ["Farah A.", "WhatsApp", "No date for 1 month", "blue"],
+  ] as const;
+  return (
+    <>
+      <Tabs items={[["To call today", "8", true], ["Coming", "5", false], ["Call later", "12", false], ["No date", "4", false], ["Closed", "31", false]]} />
       <ul className="mt-3 divide-y divide-slate-100">
         {rows.map(([name, source, status, tone]) => (
           <li key={name} className="flex items-center gap-3 py-2.5">
@@ -178,6 +186,74 @@ function CallsScreen() {
   );
 }
 
+function CustomersScreen() {
+  const rows = [
+    ["Anjali R.", "Servicing reminder due today", true],
+    ["Deepak T.", "Replacement reminder due today", true],
+    ["Meera J.", "Servicing reminder on 18 Jan", false],
+  ] as const;
+  return (
+    <>
+      <Tabs items={[["All", "412", false], ["Due for servicing / replacement", "6", true], ["New this month", "23", false]]} />
+      <ul className="mt-3 divide-y divide-slate-100">
+        {rows.map(([name, reminder, due]) => (
+          <li key={name} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5">
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-slate-900">{name}</p>
+              <p className={`text-[14px] ${due ? "text-brand-700" : "text-slate-500"}`}>{reminder}</p>
+            </div>
+            {due ? (
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-wa-600 px-3 py-1.5 text-[14px] font-medium text-white">
+                <MessageCircle className="h-3.5 w-3.5" aria-hidden /> WhatsApp
+              </span>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-[13px] text-slate-500">Message ready in WhatsApp</p>
+      <p className="mt-1 rounded-xl rounded-tr-sm bg-wa-100 px-3 py-2 text-slate-800">
+        Hi Anjali, your wig / hair patch is due for servicing today. Please visit us or reply here to book a time. Thank you!
+      </p>
+    </>
+  );
+}
+
+function OffersScreen() {
+  const groups = [
+    ["All billed customers", "Everyone with a bill", false],
+    ["Customers with a tag", "Pick one of your tags", false],
+    ["Not visited lately", "Last bill 60+ days ago", true],
+    ["WhatsApp, no bill yet", "Messaged but never bought", false],
+  ] as const;
+  return (
+    <div className="grid gap-5 sm:grid-cols-2">
+      <div>
+        <p className="font-semibold text-slate-900">Who gets it?</p>
+        <ul className="mt-2 space-y-2">
+          {groups.map(([name, hint, active]) => (
+            <li key={name} className={`rounded-lg border px-3 py-2 ${active ? "border-brand-600 bg-brand-50" : "border-slate-200"}`}>
+              <p className="font-medium text-slate-900">{name}</p>
+              <p className="text-[14px] text-slate-500">{hint}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <Pill tone="green">
+          <Check className="h-3 w-3" aria-hidden /> Approved by Meta
+        </Pill>
+        <div className="mt-2 rounded-xl rounded-tr-sm bg-wa-100 px-3 py-2 text-slate-800">
+          <p>Hi Kavya, we have not seen you for a while. Get 10% off your next hair spa this month.</p>
+          <p className="mt-2 border-t border-wa-200 pt-2 text-center font-medium text-brand-700">Stop offers</p>
+        </div>
+        <p className="mt-3 text-[14px]">38 people · 3 wrote STOP and are left out</p>
+        <p className="mt-3 rounded-lg bg-brand-600 px-3 py-2 text-center font-medium text-white">Send to 35 people</p>
+        <p className="mt-2 text-[13px] text-slate-500">Meta charges for each message delivered.</p>
+      </div>
+    </div>
+  );
+}
+
 function BillScreen() {
   const items = [
     ["Hair patch (French lace)", "1", "₹8,500"],
@@ -186,12 +262,7 @@ function BillScreen() {
   ];
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-semibold text-slate-900">Rahul S. · 98••• ••210</p>
-        <Pill tone="green">
-          <Check className="h-3 w-3" aria-hidden /> Came from ad: Hair patch offer
-        </Pill>
-      </div>
+      <p className="font-semibold text-slate-900">Rahul S. · 98••• ••210</p>
       <table className="mt-3 w-full text-left">
         <thead className="text-[13px] text-slate-500">
           <tr>
@@ -327,7 +398,7 @@ function AttendanceScreen() {
 function ProfitScreen() {
   const bars = [
     ["Sales", "₹4,12,600", "w-full", "bg-brand-600"],
-    ["Stock cost", "₹1,58,300", "w-[38%]", "bg-slate-300"],
+    ["Stock sold or used", "₹1,58,300", "w-[38%]", "bg-slate-300"],
     ["Shop expenses", "₹46,900", "w-[11%]", "bg-slate-300"],
     ["Staff pay", "₹72,000", "w-[17%]", "bg-slate-300"],
   ];
@@ -364,8 +435,10 @@ function ProfitScreen() {
 
 const screens: Record<ScreenKey, { title: string; body: () => ReactNode }> = {
   campaigns: { title: "SiyaConnect · Campaigns", body: CampaignsScreen },
-  inbox: { title: "SiyaConnect · Inbox", body: InboxScreen },
+  inbox: { title: "SiyaConnect · WhatsApp", body: InboxScreen },
   calls: { title: "SiyaConnect · Calls", body: CallsScreen },
+  customers: { title: "SiyaConnect · Customers", body: CustomersScreen },
+  offers: { title: "SiyaConnect · Offers", body: OffersScreen },
   bill: { title: "SiyaConnect · New bill", body: BillScreen },
   stock: { title: "SiyaConnect · Stock", body: StockScreen },
   attendance: { title: "SiyaConnect · Attendance", body: AttendanceScreen },
@@ -376,6 +449,14 @@ export const screenKeys = Object.keys(screens) as ScreenKey[];
 
 export function ProductScreen({ name, sampleLabel }: { name: ScreenKey; sampleLabel: string }) {
   const s = screens[name];
+  const shot = screenshots[name];
+  if (shot) {
+    return (
+      <figure className="overflow-hidden rounded border-2 border-ink bg-white">
+        <Image src={shot.src} width={shot.width} height={shot.height} alt={s.title} sizes="(max-width: 1024px) 100vw, 768px" className="h-auto w-full" />
+      </figure>
+    );
+  }
   const Body = s.body;
   return (
     <Frame title={s.title} sampleLabel={sampleLabel}>
