@@ -141,9 +141,10 @@ export function PricingView({ lang }: { lang: Lang }) {
   );
 }
 
-function CompareCell({ value, labels }: { value: string; labels: { yes: string; no: string; partial: string } }) {
+function CompareCell({ value, labels }: { value: string; labels: { yes: string; no: string; partial: string; rare: string } }) {
   if (value === "yes") return <span className="inline-flex items-center gap-1.5 font-medium text-wa-700"><Check className="h-4 w-4" aria-hidden />{labels.yes}</span>;
   if (value === "partial") return <span className="inline-flex items-center gap-1.5 text-amber-700"><Minus className="h-4 w-4" aria-hidden />{labels.partial}</span>;
+  if (value === "rare") return <span className="inline-flex items-center gap-1.5 text-slate-500"><Minus className="h-4 w-4" aria-hidden />{labels.rare}</span>;
   return <span className="inline-flex items-center gap-1.5 text-slate-500"><X className="h-4 w-4" aria-hidden />{labels.no}</span>;
 }
 
@@ -228,7 +229,7 @@ export function AboutView({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="min-w-0">
           <ProductScreen name="inbox" sampleLabel={t.common.sampleData} />
         </div>
       </div>
@@ -240,7 +241,6 @@ export function AboutView({ lang }: { lang: Lang }) {
               <tr><th>{a.legalName}</th><td>{business.legalName}</td></tr>
               <tr><th>{a.orgType}</th><td>{business.organisationType}</td></tr>
               <tr><th>{a.udyam}</th><td>{business.udyamNumber}</td></tr>
-              {business.gstin ? <tr><th>{a.gstin}</th><td>{business.gstin}</td></tr> : null}
               <tr><th>{a.address}</th><td>{formatAddress()}</td></tr>
               <tr><th>{a.phone}</th><td>{business.phone}</td></tr>
               <tr><th>{a.email}</th><td><a href={`mailto:${business.supportEmail}`}>{business.supportEmail}</a></td></tr>

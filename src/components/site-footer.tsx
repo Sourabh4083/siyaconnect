@@ -61,7 +61,6 @@ export function SiteFooter({ lang = "en" }: { lang?: Lang }) {
               {t.footer.email}: <a href={`mailto:${business.supportEmail}`} className="hover:text-white">{business.supportEmail}</a>
             </p>
             <p>{t.footer.udyam}: {business.udyamNumber}</p>
-            {business.gstin ? <p>GSTIN: {business.gstin}</p> : null}
           </address>
         </div>
         {groups.map((g) => (

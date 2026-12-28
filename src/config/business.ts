@@ -17,8 +17,6 @@ export const business = {
   organisationType: "Proprietary",
   /** Udyam Registration Number, e.g. UDYAM-XX-00-0000000. */
   udyamNumber: "UDYAM-CG-27-0015734",
-  /** Leave empty ("") if you have no GSTIN; it is then hidden everywhere. */
-  gstin: "",
   /** "Official address of Enterprise" on the certificate. */
   address: {
     line1: "No. 52",
@@ -43,7 +41,7 @@ export const business = {
   domain: "siyaconnect.in",
   siteUrl: "https://siyaconnect.in",
   /** Date shown as "Last updated" on the legal pages. Change it when you change a policy. */
-  policiesUpdated: "23 December 2026",
+  policiesUpdated: "29 December 2026",
 } as const;
 
 export function formatAddress(sep = ", ") {

@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
         <li>Login details of shop owners and managers: name, email address and password (stored only as an Argon2id hash).</li>
         <li>Business records the shop enters: products, stock, bills, payments, expenses, purchase orders and settings.</li>
         <li>Staff records: name, phone, designation, joining date, salary, attendance, advances, masked Aadhaar number and uploaded documents.</li>
-        <li>Billing details for our subscription (invoices, GST details).</li>
+        <li>Billing details for our subscription (invoices and payment records).</li>
       </ul>
       <h3>2.2 Customer data</h3>
       <ul>
@@ -51,20 +51,19 @@ export default function PrivacyPolicyPage() {
       </ul>
       <h3>2.3 Data we receive from Meta (WhatsApp, Facebook and Instagram)</h3>
       <p>
-        At present, we connect a shop&apos;s WhatsApp Business number to {b.brandName} ourselves during setup, with the
-        shop&apos;s permission. We do not ask for the shop&apos;s Facebook password. We plan to let shops connect their own number
-        through Meta&apos;s signup window (&quot;Embedded Signup&quot;), and we will update this policy when that is available. To
-        run the connection we hold:
+        The shop owner connects their own WhatsApp Business number from Settings in {b.brandName}, through Meta&apos;s official
+        signup window. We can help during setup. We never see or ask for the Facebook password. To run the connection we hold:
       </p>
       <ul>
         <li>The IDs of the shop&apos;s Meta business portfolio, WhatsApp Business Account and phone number, and the phone number&apos;s display name.</li>
         <li>
           An access token that lets {b.brandName} send and receive WhatsApp messages and manage message templates for the shop.
-          Tokens are kept in our hosting provider&apos;s private server settings, are never shown in the app, and are deleted when
+          Tokens are stored encrypted in the shop&apos;s database, are never shown in the app, and are deleted when
           the shop disconnects.
         </li>
         <li>Message templates the shop creates, and delivery and read statuses for messages it sends.</li>
       </ul>
+      <p>When a shop connects, we also receive its WhatsApp contacts and past chats, if the shop agrees to share them.</p>
       <p>After a shop is connected, we receive the following about people who message it:</p>
       <ul>
         <li>The WhatsApp phone number and profile name of people who message the shop.</li>
@@ -75,12 +74,12 @@ export default function PrivacyPolicyPage() {
         </li>
       </ul>
       <p>
-        <strong>WhatsApp message text is deleted automatically after 90 days.</strong> We keep only the fact that a message
-        arrived (date, channel and ad), so the shop can count leads without holding more personal data than it needs.
+        Chats are kept while the shop&apos;s account is active, then deleted within 90 days of closing it, or sooner on request.
       </p>
       <h3>2.4 Website visitors</h3>
       <p>
-        This website has no login and no contact form, and it does not use advertising or tracking cookies. Our hosting provider
+        This website has no login, and it does not use advertising or tracking cookies. Our enquiry form opens WhatsApp with your
+        details filled in. Nothing you type is saved on this website. Our hosting provider
         keeps standard server logs (such as IP address and browser type) for security. If you email, call or WhatsApp us, we
         use those details only to reply.
       </p>
@@ -122,7 +121,7 @@ export default function PrivacyPolicyPage() {
       <table>
         <thead><tr><th>Data</th><th>How long we keep it</th></tr></thead>
         <tbody>
-          <tr><td>WhatsApp message text</td><td>90 days, then deleted automatically</td></tr>
+          <tr><td>WhatsApp chats</td><td>While the shop&apos;s account is active, then deleted within 90 days of closing it, or sooner on request</td></tr>
           <tr><td>Meta access tokens and WhatsApp account IDs</td><td>Until the shop disconnects {b.brandName} or closes its account, then deleted within 7 days</td></tr>
           <tr><td>Customer, lead and reminder records</td><td>While the shop&apos;s account is active, then deleted within 90 days of account closure, or sooner on request</td></tr>
           <tr><td>Staff records and documents</td><td>While the shop&apos;s account is active, or until the shop deletes them</td></tr>

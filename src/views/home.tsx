@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { business } from "@/config/business";
+import { customerStory } from "@/config/proof";
 import { getDict } from "@/content";
 import { Bubble, Comb, HairStrands, TornEdge } from "@/components/art";
+import { CustomerStory } from "@/components/customer-story";
 import { HelloForm } from "@/components/hello-form";
 import { localePath, type Lang } from "@/i18n/config";
 import { jsonLd } from "@/lib/seo";
@@ -16,9 +18,7 @@ const billItems = [
 const adRows = [
   { name: "Hair patch offer", leads: "96", visited: "31", spend: "₹22,000", billed: "₹1,84,500", share: 100 },
   { name: "Bridal makeup", leads: "35", visited: "9", spend: "₹9,000", billed: "₹54,000", share: 29.3 },
-  { name: "Walk-in", leads: "–", visited: "23", spend: "–", billed: "₹46,200", share: 25 },
   { name: "Wig servicing", leads: "42", visited: "19", spend: "₹6,500", billed: "₹38,000", share: 20.6 },
-  { name: "WhatsApp (no ad)", leads: "27", visited: "11", spend: "–", billed: "₹21,400", share: 11.6 },
 ];
 const attendance = [
   ["Sunil", "PPPPPPHPPA"],
@@ -33,7 +33,18 @@ const dayStyle: Record<string, string> = {
   D: "bg-pink text-ink",
 };
 
-function Bill({ cameFrom, sampleLabel }: { cameFrom: string; sampleLabel: string }) {
+/** A separate slip next to the bill: the app counts the bill in the ad report, it prints nothing on the bill. */
+function AdReportLabel({ title, note }: { title: string; note: string }) {
+  return (
+    <div className="mb-6 w-fit -rotate-[3deg] rounded border-2 border-ink bg-white px-5 pb-3.5 pt-3 text-ink xl:absolute xl:-left-[185px] xl:bottom-10 xl:mb-0 xl:w-[200px]">
+      <p className="text-sm font-semibold text-brand-700">{title}</p>
+      <p className="display mt-1 text-[32px]">Hair patch offer</p>
+      <p className="mt-1.5 text-sm leading-snug">{note}</p>
+    </div>
+  );
+}
+
+function Bill({ sampleLabel }: { sampleLabel: string }) {
   const cell = "border-t border-dashed border-[#b0667c] py-2";
   return (
     <figure className="relative -mb-18 w-full max-w-[390px] rotate-[2.5deg] text-ink">
@@ -71,10 +82,6 @@ function Bill({ cameFrom, sampleLabel }: { cameFrom: string; sampleLabel: string
             </tr>
           </tfoot>
         </table>
-        <p className="mt-3.5 -rotate-[4deg] rounded-[50%/46%] border-[3px] border-brand-600 px-5 pb-4 pt-3.5 text-center text-brand-700">
-          <span className="block text-sm font-semibold">{cameFrom}</span>
-          <span className="display block text-[32px]">Hair patch offer</span>
-        </p>
       </div>
       <TornEdge id="torn-bill" />
     </figure>
@@ -153,7 +160,7 @@ export function HomeView({ lang }: { lang: Lang }) {
       <Bubble>{h.story.chat[2]}</Bubble>
     </div>,
     <div key="call" className="rounded border-2 border-brand-600 px-5 py-4">
-      <p className="font-semibold text-brand-700">{h.story.callToday}</p>
+      <p className="font-semibold text-brand-700">{h.story.callsPage}</p>
       <p className="mt-3 text-[22px] font-bold leading-tight">Rahul S.</p>
       <p className="text-slate-600">Ad: Hair patch offer</p>
       <p className="display mt-4 text-balance border-t-2 border-brand-100 pt-3.5 text-[40px] text-brand-600">{h.story.coming}</p>
@@ -188,7 +195,10 @@ export function HomeView({ lang }: { lang: Lang }) {
               <Link href="#story" className="py-3 text-lg font-semibold underline underline-offset-4">{t.common.readMore}</Link>
             </div>
           </div>
-          <Bill cameFrom={h.cameFrom} sampleLabel={t.common.sampleData} />
+          <div className="relative w-full max-w-[390px]">
+            <AdReportLabel title={h.adReport} note={h.adReportNote} />
+            <Bill sampleLabel={t.common.sampleData} />
+          </div>
         </div>
       </section>
 
@@ -323,6 +333,8 @@ export function HomeView({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <CustomerStory lang={lang} title={h.customerStoryTitle} story={customerStory} />
 
       {/* Prices, like the rate list on a salon wall */}
       <section className="bg-pink py-24">

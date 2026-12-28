@@ -20,8 +20,8 @@ export default function TermsPage() {
       <p>
         {b.brandName} is a shop ERP (billing, stock, customers, staff attendance, reminders and reports) with WhatsApp built in.
         It receives your customers&apos; WhatsApp messages through Meta&apos;s WhatsApp Business Platform, records which Facebook or
-        Instagram ad each lead came from, and links leads to bills so you can measure the profit of each campaign. We may also run
-        Meta ad campaigns for you if agreed in writing.
+        Instagram ad each lead came from, and links leads to bills so you can see the billed amount against ad spend, cost per lead
+        and cost per customer for each campaign. We may also run Meta ad campaigns for you if agreed in writing.
       </p>
 
       <h2>2. Accounts</h2>
@@ -34,7 +34,8 @@ export default function TermsPage() {
       <h2>3. Meta and WhatsApp</h2>
       <ul>
         <li>
-          Your WhatsApp Business number is connected to {b.brandName} through Meta&apos;s WhatsApp Business Platform. You remain the
+          You connect your own WhatsApp Business number from Settings in {b.brandName}, through Meta&apos;s official signup window.
+          We can help during setup. We never see or ask for your Facebook password. You remain the
           owner of that number, your WhatsApp Business Account and your data, and you can disconnect {b.brandName} at any time.
         </li>
         <li>
@@ -68,7 +69,7 @@ export default function TermsPage() {
 
       <h2>5. Fees and payment</h2>
       <ul>
-        <li>Fees are as quoted in your plan or order form, exclusive of GST, and payable in advance unless agreed otherwise.</li>
+        <li>Fees are as quoted in your plan or order form. The price shown is the price you pay us. Meta&apos;s message charges and your ad budget are separate. Fees are payable in advance unless agreed otherwise.</li>
         <li>Unpaid invoices more than 15 days overdue may lead to the Service being suspended after notice.</li>
         <li>Refunds follow our <Link href="/refund-policy">Refund &amp; Cancellation Policy</Link>.</li>
       </ul>
